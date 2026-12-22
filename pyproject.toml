@@ -1,0 +1,55 @@
+[project]
+name = "computer-vision"
+version = "0.1.0"
+description = "Real-time construction-site PPE detection with YOLO26n, FastAPI, TypeScript and Docker."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Pujan1306", email = "pujanmestry@gmail.com" }
+]
+keywords = ["computer-vision", "object-detection", "yolo", "ppe", "fastapi", "docker"]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.3",
+    "matplotlib>=3.11.2",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6.0.4",
+    "seaborn>=0.13.2",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "ultralytics>=8.4.236",
+    "uvicorn>=0.58.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Pujan1306/SiteGuard"
+Repository = "https://github.com/Pujan1306/SiteGuard"
+Issues = "https://github.com/Pujan1306/SiteGuard/issues"
+
+[project.scripts]
+computer-vision = "computer_vision:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+]   
+torchvision = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]

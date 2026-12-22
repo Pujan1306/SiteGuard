@@ -1,0 +1,14 @@
+.git
+.venv
+.vscode
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+Data
+outputs
+notebooks
+backend
+frontend/node_modules
+frontend/dist
+frontend/.vite
